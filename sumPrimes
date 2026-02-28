@@ -1,0 +1,14 @@
+let sumPrimes = num => {
+  let primes = [];
+  outer: for(let i = 2; i <= num; i++) { // 'outer' label placed here
+    for(let p of primes) {
+      if(i % p === 0) { // if divisible by prime
+        continue outer; // continue (skip to next iteration) outer loop
+      }
+    }
+    primes.push(i);
+  }
+  return primes.reduce((acc, curr) => acc + curr, 0);
+}
+
+console.log(sumPrimes(100));
